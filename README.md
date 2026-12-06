@@ -37,5 +37,5 @@ switch tied to the catalogue. Next, in order:
 
 ## Licence
 
-To be decided by the project owner before publishing (SpatialHub itself is CC BY-NC-SA 4.0; the scenes carry their own notices in
-`backgrounds/scenes`, see `COPYING.toasters` and `MIT-origins.txt`).
+CC BY-NC-SA 4.0, the same as SpatialHub: see [LICENSE](LICENSE) and [LICENSES/README](LICENSES/README). The scenes carry their
+own notices in `backgrounds/scenes` (`COPYING.toasters`) and [LICENSES/MIT-origins.txt](LICENSES/MIT-origins.txt).
