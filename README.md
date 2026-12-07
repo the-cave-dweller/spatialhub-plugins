@@ -13,9 +13,38 @@ Linux, and get the scenes of its 3D screen savers.**
 
 ---
 
-[What's here](#whats-here) · [Backgrounds and its scenes](#backgrounds-and-its-scenes) · [The example plugin](#the-example-plugin) ·
+[What you get](#what-you-get) · [What's here](#whats-here) · [Backgrounds and its scenes](#backgrounds-and-its-scenes) · [The example plugin](#the-example-plugin) ·
 [Write a plugin](#write-a-plugin) · [How SpatialHub installs plugins](#how-spatialhub-installs-plugins) · [Install SpatialHub](#install-spatialhub) ·
 [Licence](#licence)
+
+## What you get
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/img/scene-toasters.jpg" alt="Flying toasters in 3D over a desktop with windows">
+<b>Twenty screen saver scenes.</b> Drawn in 3D on the Odyssey 3D and flat on any other screen, over your windows.
+<a href="#backgrounds-and-its-scenes">Scenes</a>
+</td>
+<td width="50%" valign="top">
+<img src="docs/img/scene-cats.jpg" alt="Cats walking on top of desktop windows">
+<b>They know your windows.</b> Cats walk along window edges and peek in over a maximized one.
+<a href="backgrounds/scenes">Sources</a>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<img src="docs/img/plugin-anatomy.svg" alt="A plugin folder: plugin.conf names the panel, service, cli, viewer and layer modules">
+<b>A plugin is a folder.</b> A manifest and plain C modules for the hub, a service, a command, the viewer or the game.
+<a href="#write-a-plugin">Write one</a>
+</td>
+<td valign="top">
+<img src="docs/img/plugins-page.jpg" alt="SpatialHub's Settings tiles and its Plugins page with cards">
+<b>Installed from SpatialHub.</b> Settings › Plugins lists every plugin as a card with its state, switch and updates.
+<a href="#how-spatialhub-installs-plugins">How</a>
+</td>
+</tr>
+</table>
 
 ## What's here
 
@@ -82,7 +111,8 @@ The modules are plain C shared objects built against [`include/spatialhub/plugin
   display. Runtime state goes in `~/.local/state/spatialhub/plugins/<id>/`.
 - Every struct that can grow starts with `struct_size`, and a reader checks it before touching a later field.
 
-Keep the header identical to SpatialHub's (SpatialHub's is the reference).
+Keep the header identical to SpatialHub's (SpatialHub's is the reference). What is still moving out of SpatialHub
+into the Backgrounds plugin: [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## How SpatialHub installs plugins
 
@@ -121,19 +151,6 @@ release. Neural rendering:
 [spatialhub-neural releases](https://github.com/the-cave-dweller/spatialhub-neural/releases/latest) or
 `curl -fsSL https://raw.githubusercontent.com/the-cave-dweller/spatialhub-neural/main/install.sh | sh`.
 Everything else: [SpatialHub's README](https://github.com/the-cave-dweller/SpatialHub#install).
-
-## Backgrounds: what is left to move
-
-Already in SpatialHub's tree on the way out: one header for both screen-saver drivers' scene logic (`src/saver_scene.h`), the
-screen savers' keeper as a registered child of `serve` (`src/service_children.h`), a configurable scene address, and the Fondos
-switch tied to the catalogue. Next, in order:
-
-1. the 2D driver (`spatialhub screensaver`) as this plugin's `bin/screensaver`, built against a small SpatialHub library;
-2. the keeper as this plugin's `bin/service`, with serve's state in a state file;
-3. the Fondos page as `panel.so` (needs video-preview rows in the panel ABI);
-4. the Full 3D driver's scene behind the viewer's scene stage;
-5. wallpapers, lock screen, scene downloads, libmpv video and the Plasma packages here; SpatialHub then builds and runs
-   without them and its Fondos tab hides itself.
 
 ## Licence
 
