@@ -24,6 +24,7 @@ layout(location = 1) out vec4 oNear;
 vec4 g_o = vec4(0.0);      /* what there is so far */
 float g_near = 0.0, g_here = 0.0;
 float g_shift = -1.0;      /* (2.6.17) how near it is for the head's up and down parallax, if not g_near's (second output, g) */
+float g_window = 0.0;      /* (3.0.52) how near the window seen here is, 0 = none: without 3D and with it (the eye's own place of each window) */
 bool covered() { return P.mode.y > 0.5; }
 
 vec2 sceneHash(vec2 p)
@@ -135,6 +136,16 @@ void main()
         vec4 b = P.box[k];
         vec2 q = vec2(fuv.x, fuv.y * P.res.z);
         if (q.x >= b.x && q.y >= b.y && q.x < b.x + b.z && q.y < b.y + b.w) g_here = P.near[k / 4][k % 4];
+    }
+    g_window = g_here;
+    /* (3.0.52) in 3D (mode.x -1 or -2) the program may give the windows too, until an empty one: each where this eye sees it, moved as far
+       as it is near. Programs before 3.0.52 give none, and nothing changes */
+    for (int k = 0; P.mode.x < -0.5 && k < 32; k++) {
+        vec4 b = P.box[k];
+        if (b.z <= 0.0) break;
+        float n = P.near[k / 4][k % 4];
+        vec2 q = vec2(fuv.x + P.how.w * shiftOf(n), fuv.y * P.res.z);
+        if (q.x >= b.x && q.y >= b.y && q.x < b.x + b.z && q.y < b.y + b.w) g_window = n;
     }
     if (covered()) {
         vec2 uv = vec2(fuv.x + P.how.w * shiftOf(0.0), fuv.y);

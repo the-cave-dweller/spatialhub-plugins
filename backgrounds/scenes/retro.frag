@@ -268,6 +268,9 @@ int retroAt(int s, ivec2 q)
 }
 void draw()
 {
+    /* (3.0.52) with «Tus ventanas» behind, none goes over a window, not even the nearest. Rodolfo: «background toasters still showing in front,
+       just transparent» */
+    if (!covered() && g_window > 0.0) return;
     float t = P.res.w, many = P.how.x;
     for (int l = 0; l < 5; l++) {
         float near = float(l) / 4.0, d = layerAt(l, 3);
