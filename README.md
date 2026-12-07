@@ -137,5 +137,5 @@ switch tied to the catalogue. Next, in order:
 
 ## Licence
 
-CC BY-NC-SA 4.0, the same as SpatialHub: see [LICENSE](LICENSE) and [LICENSES/README](LICENSES/README). The scenes carry their
+[PolyForm Noncommercial 1.0.0](LICENSE), the same as SpatialHub: free for noncommercial use; the author keeps commercial use. Earlier commits keep CC BY-NC-SA 4.0 ([LICENSES/README](LICENSES/README)). The scenes carry their
 own notices in `backgrounds/scenes` (`COPYING.toasters`) and [LICENSES/MIT-origins.txt](LICENSES/MIT-origins.txt).

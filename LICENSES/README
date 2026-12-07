@@ -1,10 +1,13 @@
 SpatialHub plugins
 Copyright (C) 2026 the-cave-dweller
 
-Under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International license (CC BY-NC-SA 4.0; its text is
-../LICENSE), the same as SpatialHub (https://github.com/the-cave-dweller/SpatialHub). Anybody may use it, share it and change
-it, as long as they give credit, it is not for commercial purposes, and whatever they share that comes from it goes under this
-same license. For a use that the license does not allow, ask its author.
+From 7 Dec 2026 on, under the PolyForm Noncommercial License 1.0.0 (SPDX: PolyForm-Noncommercial-1.0.0; its text is
+../LICENSE, from https://polyformproject.org/licenses/noncommercial/1.0.0), the same as SpatialHub
+(https://github.com/the-cave-dweller/SpatialHub). Anybody may use it, share it and change it for any noncommercial purpose,
+keeping the licence's text or URL and the "Required Notice:" line of ../LICENSE with every copy. The author keeps all rights,
+including commercial use. For any other use, ask the author.
+
+What was published before that date stays under the license it had then (CC BY-NC-SA 4.0), for whoever has it.
 
 What comes from others keeps its license and its notice:
 - The work SpatialHub began from, under MIT: MIT-origins.txt.
